@@ -1,0 +1,150 @@
+import pytest  # noqa
+from unittest.mock import MagicMock
+from geo_distance_app import GeoDistanceApp
+
+
+@pytest.fixture(autouse=True)
+def mock_geodistance_app_init(monkeypatch):
+    """
+    Prevents GeoDistanceApp from calling super().__init__() (Tkinter/CustomTkinter),
+    bypassing GUI thread hangs and Tkinter attribute recursion errors.
+    """
+    def fake_init(self, *args, **kwargs):
+        # Plain data attributes
+        self.route_points = []
+        self.route_names = []
+        
+        # UI mocks to prevent RecursionError across all tests
+        self.map_view = MagicMock()
+        self.lab_km = MagicMock()
+        self.lab_miles = MagicMock()
+        self.btn_add = MagicMock()
+        self.search_combo = MagicMock()
+        self.speed_entry = MagicMock()
+
+    monkeypatch.setattr(GeoDistanceApp, "__init__", fake_init)
+
+
+def test_app_initializes():
+    app = GeoDistanceApp()
+    assert app.route_points == []
+    assert app.route_names == []
+
+def test_parse_speed_variations(monkeypatch):
+    app = GeoDistanceApp()
+    
+    # Valid positive float
+    app.speed_entry.get.return_value = " 65.5 "
+    assert app._parse_speed() == 65.5
+
+    # Negative number
+    app.speed_entry.get.return_value = "-50"
+    assert app._parse_speed() == 0.0
+
+    # Non-numeric text
+    app.speed_entry.get.return_value = "fast"
+    assert app._parse_speed() == 0.0
+
+def test_clear_route():
+    app = GeoDistanceApp()
+    
+    app.route_points = [[1, 2], [3, 4]]
+    app.route_names = ["A", "B"]
+
+    app.clear_route()
+
+    # Verify state updates
+    assert app.route_points == []
+    assert app.route_names == []
+    assert app.map_view.clear_map.called
+    app.lab_km.configure.assert_called()
+
+
+def test_remove_last():
+    class DummyApp:
+        pass
+
+    app = DummyApp()
+    app.route_points = [[1, 2], [3, 4]]
+    app.route_names = ["A", "B"]
+    app.map_view = MagicMock()
+    app.lab_km = MagicMock()
+
+    GeoDistanceApp.remove_last(app)
+
+    assert app.route_points == [[1, 2]]
+    assert app.route_names == ["A"]
+    app.map_view.clear_map.assert_called_once()
+
+
+def test_add_waypoint_empty_query():
+    app = GeoDistanceApp()
+    app.search_combo.get.return_value = ""
+
+    app.add_waypoint()
+
+    app.btn_add.configure.assert_not_called()
+
+
+def test_process_search_result_none():
+    app = GeoDistanceApp()
+
+    app.process_search_result(None, "Nowhere")
+
+    app.btn_add.configure.assert_called()
+
+
+def test_update_ui_invalid_speed():
+    app = GeoDistanceApp()
+    app.route_points = [[0, 0], [1, 1]]
+    app.speed_entry.get.return_value = "abc"  # invalid
+
+    app.update_ui()
+
+    assert "N/A" in app.lab_km.configure.call_args[1]["text"]
+
+
+def test_remove_last_empty():
+    app = GeoDistanceApp()
+    app.route_points = []
+    app.route_names = []
+
+    app.remove_last()  # Should not crash
+
+
+def test_export_pdf_no_route():
+    app = GeoDistanceApp()
+    app.route_points = []
+    app.export_to_pdf()  # Should return silently
+
+
+def test_export_pdf_cancel(monkeypatch):
+    app = GeoDistanceApp()
+    app.route_points = [[1, 2], [3, 4]]
+
+    monkeypatch.setattr("tkinter.filedialog.asksaveasfilename", lambda **k: "")
+
+    app.export_to_pdf()  # Should return early
+
+
+def test_export_pdf_success(monkeypatch, tmp_path):
+    app = GeoDistanceApp()
+    app.route_points = [[1, 2], [3, 4]]
+    app.route_names = ["A", "B"]
+
+    monkeypatch.setattr(
+        "tkinter.filedialog.asksaveasfilename", lambda **k: str(tmp_path / "x.pdf")
+    )
+
+    app.speed_entry.get.return_value = "100"
+
+    called = {}
+
+    def fake_export(**kwargs):
+        called["ok"] = True
+
+    monkeypatch.setattr("geo_distance_app.export_route_pdf", fake_export)
+
+    app.export_to_pdf()
+
+    assert called.get("ok") is True
