@@ -21,8 +21,42 @@ def mock_geodistance_app_init(monkeypatch):
         self.btn_add = MagicMock()
         self.search_combo = MagicMock()
         self.speed_entry = MagicMock()
+        self.theme_switch = MagicMock()          # new
+        self.appearance_mode = "Light"
 
     monkeypatch.setattr(GeoDistanceApp, "__init__", fake_init)
+
+def test_on_theme_toggle_to_dark(monkeypatch):
+    app = GeoDistanceApp()
+    app.theme_switch.get.return_value = 1  # switch on = Dark
+
+    calls = {}
+    monkeypatch.setattr(
+        "geo_distance_app.theme_service.apply_mode",
+        lambda m: calls.setdefault("applied", m),
+    )
+    monkeypatch.setattr(
+        "geo_distance_app.theme_service.save_mode",
+        lambda m: calls.setdefault("saved", m),
+    )
+
+    app.on_theme_toggle()
+
+    assert app.appearance_mode == "Dark"
+    assert calls["applied"] == "Dark"
+    assert calls["saved"] == "Dark"
+
+
+def test_on_theme_toggle_to_light(monkeypatch):
+    app = GeoDistanceApp()
+    app.theme_switch.get.return_value = 0  # switch off = Light
+
+    monkeypatch.setattr("geo_distance_app.theme_service.apply_mode", lambda m: None)
+    monkeypatch.setattr("geo_distance_app.theme_service.save_mode", lambda m: None)
+
+    app.on_theme_toggle()
+
+    assert app.appearance_mode == "Light"
 
 
 def test_app_initializes():

@@ -5,6 +5,7 @@ import customtkinter as ctk
 import logger_config
 from geo_map import GeoMap
 from logger_config import catch_logger, get_logger, log_execution
+from services import theme_service
 from services.cache_service import get_history
 from services.geocoder_service import geocode_query
 from services.location import Location
@@ -27,6 +28,8 @@ class GeoDistanceApp(ctk.CTk):
         self.geometry("1100x700")
         self.route_points = []
         self.route_names = []
+        self.appearance_mode = theme_service.get_saved_mode()
+        theme_service.apply_mode(self.appearance_mode)
         self.setup_ui()
 
     def setup_ui(self):
@@ -42,6 +45,16 @@ class GeoDistanceApp(ctk.CTk):
         ctk.CTkLabel(
             self.ctrl_frame, text="🛣️ Route Input", font=("Arial", 20, "bold")
         ).pack(pady=20)
+
+        # Theme switcher
+        self.theme_switch = ctk.CTkSwitch(
+            self.ctrl_frame, text="Dark Mode", command=self.on_theme_toggle
+        )
+        self.theme_switch.pack(pady=(0, 10))
+        if self.appearance_mode.lower() == "dark":
+            self.theme_switch.select()
+        else:
+            self.theme_switch.deselect()
 
         # Search box
         self.search_combo = ctk.CTkComboBox(self.ctrl_frame, values=get_history())
@@ -83,6 +96,7 @@ class GeoDistanceApp(ctk.CTk):
 
         # Map Panel
         self.map_view = GeoMap(self, corner_radius=15)
+        self.map_view.set_theme(self.appearance_mode)
         self.map_view.grid(row=0, column=1, sticky="nsew", padx=10, pady=10)
 
         # Bottom Bar
@@ -139,6 +153,8 @@ class GeoDistanceApp(ctk.CTk):
 
     @log_execution
     def update_ui(self):
+        """Update/Refresh the UI."""
+        
         if len(self.route_points) < 2:
             return
 
@@ -152,6 +168,7 @@ class GeoDistanceApp(ctk.CTk):
 
     @log_execution
     def remove_last(self):
+        """Remove the last route."""
         if not self.route_points:
             print("Nothing to remove!")
             return
@@ -166,12 +183,26 @@ class GeoDistanceApp(ctk.CTk):
         else:
             self.lab_km.configure(text="Total: (Pending Update in miles)")
 
+
     @log_execution
     def clear_route(self):
+        """Clear the route/s"""
+
         self.route_points.clear()
         self.route_names.clear()
         self.map_view.clear_map()
         self.lab_km.configure(text="Total: 0.0 miles")
+
+
+    @log_execution
+    def on_theme_toggle(self):
+        """Flip between light and dark mode and persist the choice."""
+
+        self.appearance_mode = "Dark" if self.theme_switch.get() else "Light"
+        theme_service.apply_mode(self.appearance_mode)
+        theme_service.save_mode(self.appearance_mode)
+        self.map_view.set_theme(self.appearance_mode)
+
 
     def export_to_pdf(self):
         if not self.route_points:

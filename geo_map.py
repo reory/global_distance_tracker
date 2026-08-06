@@ -1,6 +1,8 @@
 
 import tkintermapview
 
+LIGHT_TILE_SERVER = "https://a.tile.openstreetmap.org/{z}/{x}/{y}.png"
+DARK_TILE_SERVER = "https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png"
 
 class GeoMap(tkintermapview.TkinterMapView):
     def __init__(self, master, **kwargs):
@@ -14,6 +16,16 @@ class GeoMap(tkintermapview.TkinterMapView):
         # Set a starting viewpoint (Center of the world)
         self.set_position(20.0, 0.0)
         self.set_zoom(2)
+    
+
+    def set_theme(self, mode: str):
+        """Switch the basemap tiles to match light/dark mode."""
+
+        if mode.lower() == "dark":
+            self.set_tile_server(DARK_TILE_SERVER, max_zoom=20)
+        else:
+            self.set_tile_server(LIGHT_TILE_SERVER, max_zoom=20)
+
 
     def add_marker_at(self, lat: float, lon: float, label: str):
         """Adds a pin and centers the map on it"""

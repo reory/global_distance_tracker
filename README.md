@@ -20,6 +20,8 @@ A modular desktop application built with Python and **CustomTkinter** for mappin
 ![](screenshots/globaldashboard2.png)
 - Export PDF feature for further analysis
 ![](screenshots/globaldashboard3.png)
+- Modern Dark Theme
+![](screenshots/globaldashboarddarkmode.png)
 
 ---
 
@@ -116,7 +118,7 @@ pytest -vv
 ---
 
 ## 🛣️ Roadmap Features
-- [ ] **Dark / Light Mode Theme ToggleGoal:** 
+- [x] **Dark / Light Mode Theme ToggleGoal:**
 Add a toggle control using customtkinter.set_appearance_mode("dark" | "light").  Impact: Provides customizable visual themes matching desktop system preferences.
 - [ ] **Carbon Footprint TrackerGoal:** 
 Compute estimated $CO_2$ emissions based on total route miles across different transit modes (car, plane, train).  Impact: Gives users sustainability metrics for environmental reporting.
