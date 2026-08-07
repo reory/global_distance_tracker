@@ -30,7 +30,7 @@ location_cache*
 app_logs/
 *.log
 *.zip
-*.txt
+*.project_notes.txt
 
 # PDF exports
 *.pdf
