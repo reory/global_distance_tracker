@@ -1,4 +1,5 @@
 def redraw_markers(map_view, points):
+    """Redraw route markers on the map."""
 
     map_view.clear_map()
     for i, pt in enumerate(points):

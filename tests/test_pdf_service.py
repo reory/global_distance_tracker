@@ -3,6 +3,8 @@ from services.pdf_service import export_route_pdf
 
 
 def test_pdf_export_runs(tmp_path):
+    """Test PDF export creates a file."""
+
     file = tmp_path / "report.pdf"
     export_route_pdf(
         file_path=str(file),

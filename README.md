@@ -8,19 +8,48 @@
 ![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
 ![Tkinter](https://img.shields.io/badge/Tkinter-FFCC00?style=for-the-badge)
 
-A modular desktop application built with Python and **CustomTkinter** for mapping geographic routes, calculating accurate multi-point distances via the Haversine formula, estimating travel times, and generating downloadable PDF reports.
+A modular desktop application built with Python and **CustomTkinter** for mapping geographic routes, calculating accurate great-circle distances between waypoints, estimating travel times, and generating downloadable PDF reports.
+
+---
+
+## 📑 Table of Contents
+
+- [The Core Problem & Solution](#️-the-core-problem--solution)
+- [Screenshots](#-screenshots)
+- [Features](#-features)
+- [Project Structure](#-project-structure)
+- [Installation & Setup](#️-installation--setup)
+- [Running the Application](#️-running-the-application)
+- [Tech Stack](#️-tech-stack)
+- [Running Tests & Coverage](#-running-tests--coverage)
+- [Roadmap Features](#️-roadmap-features)
+
+---
+
+## 🕵🏼‍♀️ The Core Problem & Solution
+
+### 🕵🏼‍♀️ The Problem
+
+Planning multi-stop journeys often requires switching between several tools for mapping, distance calculations, travel estimates, and reporting. This makes route analysis slow and repetitive.
+
+### ✅ The Solution
+
+Global Distance Tracker combines geocoding, route mapping, distance calculations, travel time estimation, and PDF reporting into a single desktop application. Users can quickly build multi-point routes, analyse travel distances, and generate professional reports without leaving the application.
 
 ---
 
 ## 📸 Screenshots
 
-- Waypoints
+- **Waypoints**
 ![](screenshots/globaldashboard1.png)
-- Waypoints with distance and time taken to travel between them
+
+- **Waypoints with distance and time taken to travel between them**
 ![](screenshots/globaldashboard2.png)
-- Export PDF feature for further analysis
+
+- **Export PDF feature for further analysis**
 ![](screenshots/globaldashboard3.png)
-- Modern Dark Theme
+
+- **Modern Dark Theme**
 ![](screenshots/globaldashboarddarkmode.png)
 
 ---
@@ -36,7 +65,7 @@ A modular desktop application built with Python and **CustomTkinter** for mappin
 
 ---
 
-## 📁 Project Architecture
+## 📁 Project Structure
 
 ```text
 geo_distance_tracker/
@@ -66,22 +95,29 @@ geo_distance_tracker/
 Ensure you have Python 3.10 or higher installed.
 
 ### Clone the Repository
+
 ```bash
-git clone [https://github.com/your-username/geo_distance_tracker.git](https://github.com/your-username/geo_distance_tracker.git)
+git clone https://github.com/reory/global_distance_tracker.git
 cd geo_distance_tracker
 ```
-### Set Up a Virtual EnvironmentBash# macOS/Linux
+### Set Up a Virtual EnvironmentBash
+
+### Windows (PowerShell)
+
+```bash
+python -m venv .venv
+venv\Scripts\Activate.ps1
+```
+
+### macOS/Linux
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### Windows (PowerShell)
-```bash
-python -m venv .venv
-venv\Scripts\Activate.ps1
-```
 ### Install Dependencies
+
 ```Bash
 pip install -r requirements.txt
 ```
@@ -89,11 +125,15 @@ pip install -r requirements.txt
 ---
 
 ## 🖥️ Running the Application
+
 Launch the main application by running:
+
 ```Bash
 python geo_distance_app.py
 ```
+
 ### Quick Start Guide:
+
 - Type a city name in the search box (e.g., "London" or "Paris") and click Add Waypoint.  
 - Add two or more waypoints to build your itinerary.
 - (Optional) Enter your target Cruise Speed (mph).
@@ -102,8 +142,22 @@ python geo_distance_app.py
 
 ---
 
+## 🛠️ Tech Stack
+
+- Python
+- CustomTkinter
+- tkintermapview
+- Geopy
+- NumPy
+- ReportLab
+- Loguru
+- Pytest
+
+---
+
 ## 🧪 Running Tests & Coverage
-The project uses pytest with `pytest-cov` for testing and coverage reporting.
+
+The project uses Pytest and pytest-cov for automated testing and coverage reporting.
 
 - Execute all unit tests:
 ```Bash
@@ -118,21 +172,14 @@ pytest -vv
 ---
 
 ## 🛣️ Roadmap Features
-- [x] **Dark / Light Mode Theme ToggleGoal:**
-Add a toggle control using customtkinter.set_appearance_mode("dark" | "light").  Impact: Provides customizable visual themes matching desktop system preferences.
-- [ ] **Carbon Footprint TrackerGoal:** 
-Compute estimated $CO_2$ emissions based on total route miles across different transit modes (car, plane, train).  Impact: Gives users sustainability metrics for environmental reporting.
-- [ ] **Fuel & Travel Budget CalculatorGoal:** Calculate estimated fuel consumption based on distance, vehicle MPG/KMPL, and local fuel prices. Impact: Extends the app from a simple distance tracker into a full travel planning utility.
-- [ ] **Saved Routes Manager ("Super-Save")Goal:** 
-Save complete route collections (names, coordinates, speed settings, calculated distances) into a local `SQLite` or `JSON` database. Impact: Enables users to load, edit, and export previously planned trips without re-geocoding.
-- [ ] **Interactive Waypoint Reordering & Drag-and-DropGoal:** 
-Allow users to reorder existing waypoints in the left control panel without needing to clear and re-enter them. Impact: Enhances UI flexibility when organizing multi-city itineraries.
-- [ ] **Airport Code Lookup & Direct IATA RoutingGoal:**
-Support 3-letter IATA airport codes (e.g., LHR, JFK, CDG) in the search bar alongside city names.  Impact: Enables rapid point-to-point flight distance tracking for aviation itineraries.
-- [ ] **Live Weather & Destination Time SummaryGoal:** 
-Fetch local weather forecasts and time-zone clocks for each waypoint via open APIs (e.g., `Open-Meteo`).Impact: Displays real-time operational context for planned destination stops.  
-- [ ] **Rust High-Speed Haversine Module:** 
-Replace numpy-based segment processing in services/route_service.py with a compiled Rust extension (PyO3 + maturin).  Impact: Delivers 50x–100x faster distance calculations for large coordinate arrays while reducing memory overhead.
+
+- [x] **Dark / Light Mode Theme Toggle**
+- [ ] **Saved Routes Manager ("Super-Save")**
+- [ ] **Fuel & Travel Budget Calculator**
+- [ ] **Carbon Footprint Tracker**
+- [ ] **Airport Code Lookup & Direct IATA Routing**
+- [ ] **Interactive Waypoint Reordering & Drag-and-Drop**
+- [ ] **Live Weather & Destination Time Summary**
 
 ---
 

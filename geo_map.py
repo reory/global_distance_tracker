@@ -5,7 +5,10 @@ LIGHT_TILE_SERVER = "https://a.tile.openstreetmap.org/{z}/{x}/{y}.png"
 DARK_TILE_SERVER = "https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png"
 
 class GeoMap(tkintermapview.TkinterMapView):
+    """Interactive map for route visualization."""
+
     def __init__(self, master, **kwargs):
+        """Initialize the map widget."""
 
         # Use TkinterMapView directly here
         super().__init__(master, **kwargs)
@@ -13,7 +16,7 @@ class GeoMap(tkintermapview.TkinterMapView):
         self.markers = []
         self.path = None
 
-        # Set a starting viewpoint (Center of the world)
+        # Set the initial world view.
         self.set_position(20.0, 0.0)
         self.set_zoom(2)
     
@@ -34,6 +37,7 @@ class GeoMap(tkintermapview.TkinterMapView):
         self.markers.append(marker)
         self.set_position(lat, lon)
 
+
     def draw_route(self, coordinates: list[tuple[float, float]]):
         """Draws a connecting line between all the coordinates"""
 
@@ -41,6 +45,7 @@ class GeoMap(tkintermapview.TkinterMapView):
             self.path.delete()
         if len(coordinates) > 1:
             self.path = self.set_path(coordinates)
+
 
     def clear_map(self):
         """Removes all markers and lines from the map"""

@@ -9,7 +9,10 @@ def mock_geodistance_app_init(monkeypatch):
     Prevents GeoDistanceApp from calling super().__init__() (Tkinter/CustomTkinter),
     bypassing GUI thread hangs and Tkinter attribute recursion errors.
     """
+
     def fake_init(self, *args, **kwargs):
+        """Create a mock application instance."""
+
         # Plain data attributes
         self.route_points = []
         self.route_names = []
@@ -27,6 +30,8 @@ def mock_geodistance_app_init(monkeypatch):
     monkeypatch.setattr(GeoDistanceApp, "__init__", fake_init)
 
 def test_on_theme_toggle_to_dark(monkeypatch):
+    """Test switching to dark mode."""
+
     app = GeoDistanceApp()
     app.theme_switch.get.return_value = 1  # switch on = Dark
 
@@ -48,6 +53,8 @@ def test_on_theme_toggle_to_dark(monkeypatch):
 
 
 def test_on_theme_toggle_to_light(monkeypatch):
+    """Test switching to light mode."""
+
     app = GeoDistanceApp()
     app.theme_switch.get.return_value = 0  # switch off = Light
 
@@ -60,11 +67,16 @@ def test_on_theme_toggle_to_light(monkeypatch):
 
 
 def test_app_initializes():
+    """Test application initialization."""
+
     app = GeoDistanceApp()
     assert app.route_points == []
     assert app.route_names == []
 
+
 def test_parse_speed_variations(monkeypatch):
+    """Test speed parsing variations."""
+
     app = GeoDistanceApp()
     
     # Valid positive float
@@ -79,7 +91,10 @@ def test_parse_speed_variations(monkeypatch):
     app.speed_entry.get.return_value = "fast"
     assert app._parse_speed() == 0.0
 
+
 def test_clear_route():
+    """Test clearing the current route."""
+
     app = GeoDistanceApp()
     
     app.route_points = [[1, 2], [3, 4]]
@@ -95,8 +110,10 @@ def test_clear_route():
 
 
 def test_remove_last():
+    """Test removing the last waypoint."""
+
     class DummyApp:
-        pass
+        """Minimal application stub for testing."""
 
     app = DummyApp()
     app.route_points = [[1, 2], [3, 4]]
@@ -112,6 +129,8 @@ def test_remove_last():
 
 
 def test_add_waypoint_empty_query():
+    """Test adding an empty waypoint."""
+
     app = GeoDistanceApp()
     app.search_combo.get.return_value = ""
 
@@ -121,6 +140,8 @@ def test_add_waypoint_empty_query():
 
 
 def test_process_search_result_none():
+    """Test processing an empty search result."""
+
     app = GeoDistanceApp()
 
     app.process_search_result(None, "Nowhere")
@@ -129,6 +150,8 @@ def test_process_search_result_none():
 
 
 def test_update_ui_invalid_speed():
+    """Test UI updates with invalid speed."""
+
     app = GeoDistanceApp()
     app.route_points = [[0, 0], [1, 1]]
     app.speed_entry.get.return_value = "abc"  # invalid
@@ -139,6 +162,8 @@ def test_update_ui_invalid_speed():
 
 
 def test_remove_last_empty():
+    """Test removing a waypoint from an empty route."""
+
     app = GeoDistanceApp()
     app.route_points = []
     app.route_names = []
@@ -147,12 +172,16 @@ def test_remove_last_empty():
 
 
 def test_export_pdf_no_route():
+    """Test PDF export without a route."""
+
     app = GeoDistanceApp()
     app.route_points = []
     app.export_to_pdf()  # Should return silently
 
 
 def test_export_pdf_cancel(monkeypatch):
+    """Test PDF export cancellation."""
+
     app = GeoDistanceApp()
     app.route_points = [[1, 2], [3, 4]]
 
@@ -162,6 +191,8 @@ def test_export_pdf_cancel(monkeypatch):
 
 
 def test_export_pdf_success(monkeypatch, tmp_path):
+    """Test successful PDF export."""
+
     app = GeoDistanceApp()
     app.route_points = [[1, 2], [3, 4]]
     app.route_names = ["A", "B"]
@@ -175,6 +206,8 @@ def test_export_pdf_success(monkeypatch, tmp_path):
     called = {}
 
     def fake_export(**kwargs):
+        """Track PDF export calls."""
+
         called["ok"] = True
 
     monkeypatch.setattr("geo_distance_app.export_route_pdf", fake_export)

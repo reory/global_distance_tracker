@@ -23,6 +23,8 @@ class GeoDistanceApp(ctk.CTk):
     """Main application window for route mapping and distance calculation"""
 
     def __init__(self):
+        """Initialize the distance tracker application."""
+
         super().__init__()
         self.title("Global Distance Tracker")
         self.geometry("1100x700")
@@ -31,6 +33,7 @@ class GeoDistanceApp(ctk.CTk):
         self.appearance_mode = theme_service.get_saved_mode()
         theme_service.apply_mode(self.appearance_mode)
         self.setup_ui()
+
 
     def setup_ui(self):
         """Build the UI layout"""
@@ -110,26 +113,38 @@ class GeoDistanceApp(ctk.CTk):
         )
         self.lab_km.pack(side="left", padx=30)
 
+
     def make_btn(self, txt, cmd, color):
+        """Create and pack a control button."""
+
         ctk.CTkButton(self.ctrl_frame, text=txt, command=cmd, fg_color=color).pack(
             pady=10, padx=20, fill="x"
         )
 
+
     def _parse_speed(self) -> float:
+        """Parse and validate the target speed."""
+
         try:
             val = float(self.speed_entry.get().strip())
             return val if val > 0 else 0.0
         except ValueError:
             return 0.0
 
+
     @catch_logger
     def run_search(self, query):
+        """Search for a location in the background."""
+
         lat, lon, corrected = geocode_query(query)
         location = Location(lat, lon) if lat is not None else None
         self.after(0, self.process_search_result, location, corrected)
 
+
     @log_execution
     def add_waypoint(self):
+        """Add a waypoint from the search query."""
+        
         query = self.search_combo.get()
         if not query:
             return
@@ -137,8 +152,11 @@ class GeoDistanceApp(ctk.CTk):
         self.btn_add.configure(state="disabled", text="Searching..")
         run_in_thread(self.run_search, query)
 
+
     @log_execution
     def process_search_result(self, location, query):
+        """Process a geocoding search result."""
+
         if location:
             self.route_points.append([location.latitude, location.longitude])
             self.route_names.append(query.capitalize())
@@ -150,6 +168,7 @@ class GeoDistanceApp(ctk.CTk):
             print(f"Could not find: {query}")
 
         self.btn_add.configure(state="normal", text="Add Waypoint")
+
 
     @log_execution
     def update_ui(self):
@@ -166,9 +185,11 @@ class GeoDistanceApp(ctk.CTk):
 
         self.lab_km.configure(text=f"Dist: {miles:,.2f} mi | Time: ~{time_str}")
 
+
     @log_execution
     def remove_last(self):
         """Remove the last route."""
+
         if not self.route_points:
             print("Nothing to remove!")
             return
@@ -205,6 +226,8 @@ class GeoDistanceApp(ctk.CTk):
 
 
     def export_to_pdf(self):
+        """Export the current route to PDF."""
+
         if not self.route_points:
             return
 
