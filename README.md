@@ -70,7 +70,7 @@ Global Distance Tracker combines geocoding, route mapping, distance calculations
 ```text
 geo_distance_tracker/
 ├── services/
-│   ├── cache_service.py     # Cache normalization and typo resolution
+│   ├── cache_service.py     # Cache normalisation and typo resolution
 │   ├── geocoder_service.py  # Nominatim geocoding API integration
 │   ├── location.py          # Data container for geographic coordinates
 │   ├── map_helpers.py       # Helper functions for UI marker updates
