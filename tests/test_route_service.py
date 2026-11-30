@@ -17,7 +17,10 @@ def test_estimate_time_invalid_speed():
 def test_haversine_two_points():
     """Test distance calculation between two points."""
 
-    pts = [[0, 0], [0, 1]]
+    pts: list[list[float]] = [
+        [0.0, 0.0],
+        [0.0, 1.0],
+    ]
     dist = haversine(pts)
     assert dist > 60 and dist < 70  # ~69 miles
 

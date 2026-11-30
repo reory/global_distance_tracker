@@ -38,6 +38,8 @@ def log_execution(func):
 
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
+        """Wrap a function with debug logging."""
+
         logger.debug(f"Calling: {func.__name__}")
         result = func(*args, **kwargs)
         logger.debug(f"Completed: {func.__name__}")

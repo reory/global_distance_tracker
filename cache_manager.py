@@ -1,8 +1,12 @@
 # Database caching to speed up the map loading.
 
 import shelve
+from pathlib import Path
 
-DB_NAME = "location_cache"
+DATA_DIR = Path("data")
+DATA_DIR.mkdir(exist_ok=True)
+
+DB_NAME = str(DATA_DIR / "location_cache")
 
 
 def get_location(query):

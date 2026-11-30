@@ -1,6 +1,7 @@
 import pytest  # noqa
 from unittest.mock import MagicMock
 from geo_distance_app import GeoDistanceApp
+from typing import Any, cast
 
 
 @pytest.fixture(autouse=True)
@@ -32,7 +33,7 @@ def mock_geodistance_app_init(monkeypatch):
 def test_on_theme_toggle_to_dark(monkeypatch):
     """Test switching to dark mode."""
 
-    app = GeoDistanceApp()
+    app = cast(Any, GeoDistanceApp())
     app.theme_switch.get.return_value = 1  # switch on = Dark
 
     calls = {}
@@ -55,7 +56,7 @@ def test_on_theme_toggle_to_dark(monkeypatch):
 def test_on_theme_toggle_to_light(monkeypatch):
     """Test switching to light mode."""
 
-    app = GeoDistanceApp()
+    app = cast(Any, GeoDistanceApp())
     app.theme_switch.get.return_value = 0  # switch off = Light
 
     monkeypatch.setattr("geo_distance_app.theme_service.apply_mode", lambda m: None)
@@ -66,10 +67,10 @@ def test_on_theme_toggle_to_light(monkeypatch):
     assert app.appearance_mode == "Light"
 
 
-def test_app_initializes():
-    """Test application initialization."""
+def test_app_initialises():
+    """Test application initialisation."""
 
-    app = GeoDistanceApp()
+    app = cast(Any, GeoDistanceApp())
     assert app.route_points == []
     assert app.route_names == []
 
@@ -77,7 +78,7 @@ def test_app_initializes():
 def test_parse_speed_variations(monkeypatch):
     """Test speed parsing variations."""
 
-    app = GeoDistanceApp()
+    app = cast(Any, GeoDistanceApp())
     
     # Valid positive float
     app.speed_entry.get.return_value = " 65.5 "
@@ -95,7 +96,7 @@ def test_parse_speed_variations(monkeypatch):
 def test_clear_route():
     """Test clearing the current route."""
 
-    app = GeoDistanceApp()
+    app = cast(Any, GeoDistanceApp())
     
     app.route_points = [[1, 2], [3, 4]]
     app.route_names = ["A", "B"]
@@ -115,6 +116,11 @@ def test_remove_last():
     class DummyApp:
         """Minimal application stub for testing."""
 
+        route_points: list[list[int]]
+        route_names: list[str]
+        map_view: MagicMock
+        lab_km: MagicMock
+
     app = DummyApp()
     app.route_points = [[1, 2], [3, 4]]
     app.route_names = ["A", "B"]
@@ -131,7 +137,7 @@ def test_remove_last():
 def test_add_waypoint_empty_query():
     """Test adding an empty waypoint."""
 
-    app = GeoDistanceApp()
+    app = cast(Any, GeoDistanceApp())
     app.search_combo.get.return_value = ""
 
     app.add_waypoint()
@@ -142,7 +148,7 @@ def test_add_waypoint_empty_query():
 def test_process_search_result_none():
     """Test processing an empty search result."""
 
-    app = GeoDistanceApp()
+    app = cast(Any, GeoDistanceApp())
 
     app.process_search_result(None, "Nowhere")
 
@@ -152,7 +158,7 @@ def test_process_search_result_none():
 def test_update_ui_invalid_speed():
     """Test UI updates with invalid speed."""
 
-    app = GeoDistanceApp()
+    app = cast(Any, GeoDistanceApp())
     app.route_points = [[0, 0], [1, 1]]
     app.speed_entry.get.return_value = "abc"  # invalid
 
@@ -164,7 +170,7 @@ def test_update_ui_invalid_speed():
 def test_remove_last_empty():
     """Test removing a waypoint from an empty route."""
 
-    app = GeoDistanceApp()
+    app = cast(Any, GeoDistanceApp())
     app.route_points = []
     app.route_names = []
 
@@ -174,7 +180,7 @@ def test_remove_last_empty():
 def test_export_pdf_no_route():
     """Test PDF export without a route."""
 
-    app = GeoDistanceApp()
+    app = cast(Any, GeoDistanceApp())
     app.route_points = []
     app.export_to_pdf()  # Should return silently
 
@@ -182,7 +188,7 @@ def test_export_pdf_no_route():
 def test_export_pdf_cancel(monkeypatch):
     """Test PDF export cancellation."""
 
-    app = GeoDistanceApp()
+    app = cast(Any, GeoDistanceApp())
     app.route_points = [[1, 2], [3, 4]]
 
     monkeypatch.setattr("tkinter.filedialog.asksaveasfilename", lambda **k: "")
@@ -193,7 +199,7 @@ def test_export_pdf_cancel(monkeypatch):
 def test_export_pdf_success(monkeypatch, tmp_path):
     """Test successful PDF export."""
 
-    app = GeoDistanceApp()
+    app = cast(Any, GeoDistanceApp())
     app.route_points = [[1, 2], [3, 4]]
     app.route_names = ["A", "B"]
 

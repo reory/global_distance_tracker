@@ -1,6 +1,6 @@
 from geopy.geocoders import Nominatim
-
 from logger_config import get_logger
+
 from services.cache_service import (
     find_closest_match,
     get_cached_location,

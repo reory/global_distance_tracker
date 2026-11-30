@@ -1,14 +1,20 @@
 
 import tkintermapview
 
-LIGHT_TILE_SERVER = "https://a.tile.openstreetmap.org/{z}/{x}/{y}.png"
-DARK_TILE_SERVER = "https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png"
+LIGHT_TILE_SERVER = (
+    "https://server.arcgisonline.com/ArcGIS/rest/services/"
+    "World_Street_Map/MapServer/tile/{z}/{y}/{x}"
+)
+DARK_TILE_SERVER = (
+    "https://server.arcgisonline.com/ArcGIS/rest/services/"
+    "World_Street_Map/MapServer/tile/{z}/{y}/{x}"
+)
 
 class GeoMap(tkintermapview.TkinterMapView):
     """Interactive map for route visualization."""
 
     def __init__(self, master, **kwargs):
-        """Initialize the map widget."""
+        """Initialise the map widget."""
 
         # Use TkinterMapView directly here
         super().__init__(master, **kwargs)
@@ -31,7 +37,7 @@ class GeoMap(tkintermapview.TkinterMapView):
 
 
     def add_marker_at(self, lat: float, lon: float, label: str):
-        """Adds a pin and centers the map on it"""
+        """Adds a pin and centres the map on it"""
 
         marker = self.set_marker(lat, lon, text=label)
         self.markers.append(marker)

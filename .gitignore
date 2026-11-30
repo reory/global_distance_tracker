@@ -7,9 +7,11 @@ __pycache__/
 *.pyd
 *.pdb
 *.pkl
-*.htmlcov/
+htmlcov/
 *.cache/
-.coverage
+*.coverage/
+*.xml
+*.txt
 
 # Virtual environments
 .venv/
@@ -23,6 +25,7 @@ dist/
 
 # Shelve database (cache_manager.py)
 location_cache*
+app_settings*
 *.db
 *.dat
 *.bak

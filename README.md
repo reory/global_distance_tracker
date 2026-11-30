@@ -69,6 +69,8 @@ Global Distance Tracker combines geocoding, route mapping, distance calculations
 
 ```text
 geo_distance_tracker/
+├
+├── data/                    # Holds Cache information
 ├── services/
 │   ├── cache_service.py     # Cache normalisation and typo resolution
 │   ├── geocoder_service.py  # Nominatim geocoding API integration
@@ -102,24 +104,10 @@ cd geo_distance_tracker
 ```
 ### Set Up a Virtual EnvironmentBash
 
-### Windows (PowerShell)
-
-```bash
-python -m venv .venv
-venv\Scripts\Activate.ps1
-```
-
-### macOS/Linux
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
+uv venv - py3.14
 ### Install Dependencies
-
-```Bash
-pip install -r requirements.txt
+```bash
+uv sync
 ```
 
 ---
@@ -174,6 +162,7 @@ pytest -vv
 ## 🛣️ Roadmap Features
 
 - [x] **Dark / Light Mode Theme Toggle**
+- [x] **Isolate test cache from production cache.**
 - [ ] **Saved Routes Manager ("Super-Save")**
 - [ ] **Fuel & Travel Budget Calculator**
 - [ ] **Carbon Footprint Tracker**

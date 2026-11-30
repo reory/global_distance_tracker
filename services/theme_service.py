@@ -1,10 +1,14 @@
 """Persistence and application of the user's light/dark appearance preference."""
 
 import shelve
+from pathlib import Path
 
 import customtkinter as ctk
 
-SETTINGS_DB = "app_settings"
+DATA_DIR = Path("data")
+DATA_DIR.mkdir(exist_ok=True)
+
+SETTINGS_DB = str(DATA_DIR / "app_settings")
 THEME_KEY = "appearance_mode"
 
 

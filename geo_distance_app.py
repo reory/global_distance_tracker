@@ -1,7 +1,6 @@
 from tkinter import filedialog
 
 import customtkinter as ctk
-
 import logger_config
 from geo_map import GeoMap
 from logger_config import catch_logger, get_logger, log_execution
@@ -23,7 +22,7 @@ class GeoDistanceApp(ctk.CTk):
     """Main application window for route mapping and distance calculation"""
 
     def __init__(self):
-        """Initialize the distance tracker application."""
+        """Initialise the distance tracker application."""
 
         super().__init__()
         self.title("Global Distance Tracker")
@@ -60,8 +59,12 @@ class GeoDistanceApp(ctk.CTk):
             self.theme_switch.deselect()
 
         # Search box
-        self.search_combo = ctk.CTkComboBox(self.ctrl_frame, values=get_history())
+        self.search_combo = ctk.CTkComboBox(
+            self.ctrl_frame, 
+            values=get_history()
+        )
         self.search_combo.pack(pady=10, padx=20, fill="x")
+        self.search_combo.set("")
 
         # Buttons
         self.btn_add = ctk.CTkButton(

@@ -2,7 +2,7 @@ import pytest  # noqa
 from unittest.mock import patch
 
 from services.cache_service import (
-    normalize_query,
+    normalise_query,
     get_history,
     get_cached_location,
     save_location,
@@ -10,11 +10,11 @@ from services.cache_service import (
 )
 
 
-def test_normalize_query():
-    """Test query trimming and case normalization."""
+def test_normalise_query():
+    """Test query trimming and case normalisation."""
 
-    assert normalize_query(" London ") == "london"
-    assert normalize_query("NeW YoRk") == "new york"
+    assert normalise_query(" London ") == "london"
+    assert normalise_query("NeW YoRk") == "new york"
 
 
 @patch("services.cache_service.cache_manager.get_history")
@@ -27,11 +27,11 @@ def test_get_history(mock_hist):
 
 @patch("services.cache_service.cache_manager.get_location")
 def test_get_cached_location(mock_loc):
-    """Test cached location lookup with normalized keys."""
+    """Test cached location lookup with normalised keys."""
 
     mock_loc.return_value = (51.5, -0.1)
     assert get_cached_location("London") == (51.5, -0.1)
-    mock_loc.assert_called_with("london")  # normalized key
+    mock_loc.assert_called_with("london")  # normalised key
 
 
 @patch("services.cache_service.cache_manager.save_location")

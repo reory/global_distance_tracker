@@ -1,6 +1,6 @@
 import pytest  # noqa
 from unittest.mock import patch
-from geo_map import GeoMap
+from geo_map import GeoMap, LIGHT_TILE_SERVER, DARK_TILE_SERVER
 
 
 def test_map_add_marker():
@@ -27,8 +27,9 @@ def test_set_theme_dark_uses_dark_tiles():
     m = GeoMap(None)
     with patch.object(m, "set_tile_server") as mock:
         m.set_theme("Dark")
+
         mock.assert_called_once()
-        assert "dark" in mock.call_args[0][0]
+        assert mock.call_args[0][0] == DARK_TILE_SERVER
 
 
 def test_set_theme_light_uses_light_tiles():
@@ -37,5 +38,6 @@ def test_set_theme_light_uses_light_tiles():
     m = GeoMap(None)
     with patch.object(m, "set_tile_server") as mock:
         m.set_theme("Light")
+
         mock.assert_called_once()
-        assert "openstreetmap" in mock.call_args[0][0]
+        assert mock.call_args[0][0] == LIGHT_TILE_SERVER
