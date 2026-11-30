@@ -7,7 +7,7 @@ LIGHT_TILE_SERVER = (
 )
 DARK_TILE_SERVER = (
     "https://server.arcgisonline.com/ArcGIS/rest/services/"
-    "World_Street_Map/MapServer/tile/{z}/{y}/{x}"
+    "Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
 )
 
 class GeoMap(tkintermapview.TkinterMapView):
